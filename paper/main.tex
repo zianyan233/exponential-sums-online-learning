@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,pdfauthor={Yuanhongde Wang},pdftitle={Exponential sums attain the full minimax loss in online learning of smooth functions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\V}{V_{p,H}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Exponential sums attain the full minimax loss\\in online learning of smooth functions}
+\author{Yuanhongde Wang\\[-1pt]
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Restricting an absolutely continuous target on $[0,1]$ to a finite real exponential sum leaves the optimal worst-case online loss unchanged. This answers the exponential-sum conjecture of Xie (COLT 2026, \S5) for every derivative budget exponent $1\le q\le\infty$ and every loss power $p>0$. A change of coordinates converts a degree-$d$ polynomial into at most $d+1$ exponentials and lets the learner simulate exact feedback with arbitrarily small loss in scale. A second argument shows that the fixed dictionary $e^x,e^{2x},\ldots$ already suffices. The equalities also hold at each finite horizon.
+\end{abstract}
+
+\section{The game and the result}
+Let $\F_q$ consist of absolutely continuous $f\colon[0,1]\to\R$ with $\norm{f'}_q\le1$, using Lebesgue measure and the essential supremum at $q=\infty$. Thus $\F_\infty$ is the unit Lipschitz class. There is no bound on $f(0)$. Write $\PP_q$ for its polynomial members and put
+\[
+ \E_q=\F_q\cap\left\{x\mapsto\sum_{j=1}^{N} b_j e^{\lambda_j x}
+       \ \middle|\ N\ge1,\ b_j,\lambda_j\in\R\right\}.
+\]
+The coefficients may have either sign. Let $\I_q$ be the subclass obtained by requiring every $\lambda_j$ to be a positive integer. Both classes allow arbitrary finite $N$.
+
+In the exact-feedback game of Xie~\cite[\S1.1]{xie}, the learner sees $x_t\in[0,1]$, predicts a real $\widehat y_t$ from the past input-label pairs and $x_t$, then learns $f(x_t)$. Trial zero is free. For a nonempty set $H\subseteq\{0,1,\ldots\}$ of allowed numbers of scored trials, write
+\[
+ \V(\A)=\inf_A\ \sup_{\substack{f\in\A,\ m\in H\\x_0,\ldots,x_m\in[0,1]}}
+       \sum_{t=1}^m|\widehat y_t-f(x_t)|^p .
+\]
+A learner is a deterministic rule and the same rule serves every length in $H$. Taking all lengths gives $\opt_p$ in the source. Taking $H=\{m\}$ allows the learner to know the horizon.
+
+\begin{theorem}\label{thm:main}
+For $0<p<\infty$, $1\le q\le\infty$ and every such $H$,
+\[
+                  \V(\I_q)=\V(\E_q)=\V(\F_q)
+\]
+in the extended nonnegative reals.
+\end{theorem}
+
+Xie~\cite[Theorem 3.8]{xie} established the polynomial benchmark $\opt_p(\PP_q)=\opt_p(\F_q)$. The first of the two conjectures in \cite[\S5, \emph{Other function classes and higher dimensions}]{xie} asks for the exponential-sum equality. We use the real linear combinations natural in that paragraph's subalgebra setting. The trigonometric question is separate.
+
+\newpage
+\section{An exact simulation by a change of inputs}
+
+Small errors in a feedback label can change all future predictions of a discontinuous learner. We instead transform a labeled history so that it is exactly realizable in the new class.
+
+\begin{lemma}\label{lem:sim}
+Let $c>0$ and let $\tau\colon[0,1]\to[0,1]$ be fixed. Suppose that for every $f\in\A$ and every finite input list $u_0,\ldots,u_m$ there is a single $g\in\B$ such that
+\[
+                       g(\tau(u_i))=c f(u_i) \qquad (0\le i\le m).
+\]
+Then $c^p\V(\A)\le\V(\B)$.
+\end{lemma}
+\begin{proof}
+Fix any learner $A$ for $\B$. On input $u_t$ the learner $B$ for $\A$ runs $A$ on $\tau(u_t)$ with past pairs $(\tau(u_i),c f(u_i))$, $i<t$, and divides the prediction by $c$. This rule needs no information about future inputs. On each finite play, the witness $g$ makes every pair seen by $A$ its actual feedback, including the first pair. The loss of $A$ on that play is exactly $c^p$ times the loss of $B$. Taking suprema shows that the worst loss of $A$ is at least $c^p\V(\A)$. Now take the infimum over $A$.
+\end{proof}
+
+If the comparison holds for scales approaching $1$ from below, then $\V(\A)\le\V(\B)$. For a finite left value take a limit. For an infinite one, any single positive scale suffices.
+
+\begin{proposition}\label{prop:lift}
+For $h>0$, write $\E_q(h)$ for the subclass using only rates $0,h,2h,\ldots$. Then
+\[
+                e^{-hp}\V(\PP_q)\ \le\ \V(\E_q(h)).
+\]
+A degree bound $d$ on the left permits restricting the right side to the first $d+1$ rates.
+\end{proposition}
+\begin{proof}
+Set $D=e^h-1$, $a=e^{-h}$ and
+\[
+         \phi(x)=\frac{e^{hx}-1}{D},\qquad w(x)=\phi'(x)=\frac{h e^{hx}}{D}.
+\]
+This increasing bijection of $[0,1]$ fixes both endpoints. Since $D>h$, we have $0<aw(x)\le h/D<1$. For $R\in\PP_q$, put $G(x)=aR(\phi(x))$. Expanding the polynomial in $e^{hx}$ gives the stated rates and term bound. For finite $q\ge1$ use $(aw)^q\le aw$ to get
+\begin{align*}
+ \int_0^1 |G'(x)|^q\,dx
+ &=\int_0^1 |R'(\phi(x))|^q (a w(x))^q\,dx\\
+ &\le a\int_0^1 |R'(\phi(x))|^q w(x)\,dx
+ = a\int_0^1 |R'(u)|^q\,du .
+\end{align*}
+At infinity, $\norm{G'}_\infty\le(h/D)\norm{R'}_\infty$. Thus $G$ lies in the desired class. Since $G(\phi^{-1}(u))=aR(u)$ on the whole interval, Lemma~\ref{lem:sim} applies with $\tau=\phi^{-1}$ and $c=a$.
+\end{proof}
+
+As $\E_q(h)\subseteq\E_q\subseteq\F_q$, sending $h$ down to zero yields
+\begin{equation}\label{eq:sandwich}
+                  \V(\PP_q)\le\V(\E_q)\le\V(\F_q).
+\end{equation}
+The input map and the learner may depend on $h$. No limit of decision rules is required.
+
+\newpage
+\section{The polynomial benchmark for every horizon}
+
+We give a direct proof to make the unbounded-horizon quantifiers, $q=1$ and $q=\infty$ explicit. The key is that Bernstein approximation contracts the derivative norm. A finite correction can then make the labels exact.
+
+\begin{lemma}\label{lem:polys}
+For $f\in\F_q$, a finite set $S\subseteq[0,1]$ and $0<c<1$, there exists a polynomial $R$ with $\norm{R'}_q<1$ and $R(s)=cf(s)$ for every $s\in S$.
+\end{lemma}
+\begin{proof}
+Write $b_{n,k}(x)=\binom{n}{k}x^k(1-x)^{n-k}$ and
+\[
+                     B_n f(x)=\sum_{k=0}^{n} f(k/n)b_{n,k}(x).
+\]
+These polynomials converge uniformly to $f$. Indeed, $B_n f(x)$ is the mean of $f(K/n)$ for a binomial variable $K$ with parameters $n,x$. For $\delta>0$, the probability that $|K/n-x|\ge\delta$ is at most $1/(4n\delta^2)$ by the variance bound. Uniform continuity on the remaining event and boundedness on the exceptional event give the claim.
+
+For $n\ge1$, differentiation and absolute continuity give
+\[
+ (B_n f)'(x)=\sum_{k=0}^{n-1}d_k b_{n-1,k}(x),\qquad
+ d_k=n\left[f\left(\frac{k+1}{n}\right)-f\left(\frac{k}{n}\right)\right]
+     = n\int_{k/n}^{(k+1)/n} f'(v)\,dv.
+\]
+The weights in the derivative sum are nonnegative, sum to one and each integrate to $1/n$ by the beta integral. For finite $q$, apply Jensen's inequality to those weights and then to the cell averages to obtain
+\[
+ \int_0^1 |(B_n f)'|^q
+ \ \le\ \frac{1}{n}\sum_{k=0}^{n-1}|d_k|^q
+ \ \le\ \int_0^1 |f'|^q .
+\]
+For $q=\infty$ every $|d_k|$ is at most one, which gives the same norm bound.
+
+For each $s\in S$ define $L_s(x)=\prod_{t\in S\setminus\{s\}}\frac{x-t}{s-t}$ and set
+\[
+               R_n=c\left(B_n f+\sum_{s\in S}(f(s)-B_n f(s))L_s\right).
+\]
+The cardinal identities give $R_n(s)=cf(s)$. The triangle inequality on a unit interval gives
+\[
+        \norm{R_n'}_q \le c\left(1+\norm{f-B_n f}_\infty
+                                   \sum_{s\in S}\norm{L_s'}_\infty\right).
+\]
+The right side tends to $c<1$ with $S$ fixed. Thus any sufficiently large $n$ works.
+\end{proof}
+
+Take $S$ to be the set of distinct queries. Repeats require no extra constraints, and the degree can depend on all the queries because the learner never constructs $R$. Applying Lemma~\ref{lem:sim} with the identity input map and letting $c\uparrow1$ gives $\V(\F_q)\le\V(\PP_q)$. Together with \eqref{eq:sandwich}, this proves the asserted equality for $\E_q$.
+
+\newpage
+\section{A fixed dictionary without the constant term}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Fix $R\in\PP_q$, $0<c<1$ and a finite set $S$ of distinct inputs. On $[1,e]$ define
+\[
+                           J(z)=\frac{R(\log z)}{z}.
+\]
+There are polynomials $Q_n$ converging to $J$ in $C^1$. Indeed, uniformly approximate $J'$ by polynomials using the Weierstrass theorem, then integrate from $1$ with initial value $J(1)$. Consequently $U_n(x)=e^x Q_n(e^x)$ converges uniformly to $R$ and its derivative
+\[
+                     U_n'(x)=e^x Q_n(e^x)+e^{2x}Q_n'(e^x)
+\]
+converges uniformly to $R'$. Every rate in $U_n$ is a positive integer.
+
+To restore exact labels, put
+\[
+ D_s(x)=e^{x-s}\!\!\prod_{t\in S\setminus\{s\}}\frac{e^x-e^t}{e^s-e^t},
+ \qquad
+ W_n=U_n+\sum_{s\in S}(R(s)-U_n(s))D_s .
+\]
+Each $D_s$ is $e^x$ times a polynomial in $e^x$ and has the cardinal values on $S$. Hence $W_n$ uses the same dictionary and agrees with $R$ on $S$. Since $S$ is fixed, the correction tends to zero in $C^1$. In particular $\norm{(cW_n)'}_q\le c(1+\norm{W_n'-R'}_\infty)<1$ for all sufficiently large $n$. Lemma~\ref{lem:sim} yields $c^p\V(\PP_q)\le\V(\I_q)$. Let $c\uparrow1$ and use $\I_q\subseteq\E_q$ to conclude.
+\end{proof}
+
+\paragraph{Why the slack matters.}
+For $1<q\le\infty$ the labels $f(0)=0$ and $f(1)=1$ force $f(x)=x$ throughout the interval. For finite $q$ use equality in Jensen's inequality for $|f'|^q$ with mean derivative one. For $q=\infty$ use the two Lipschitz inequalities from the endpoints. A finite exponential sum with distinct rates $\lambda_j$ is annihilated by $\prod_j(d/dx-\lambda_j)$. On $x$ this operator gives a nonzero affine function if no rate is zero, and a nonzero constant otherwise. The two labels thus cannot be copied at full scale. Our limit is taken after comparing game values.
+
+\paragraph{Endpoint convention.}
+The strict distance inequality printed in \cite[\S1.1]{xie} fails at equal inputs. We use the derivative budget, which gives the non-strict Lipschitz inequality. All lower-bound witnesses at infinity are smooth with derivative norm strictly below one, so the same values hold with an everywhere derivative bound or strict contraction for distinct inputs.
+
+\paragraph{Verification and provenance.}
+Lean checks the exact simulation, the change of coordinates and both inequalities in \eqref{eq:sandwich}. The polynomial benchmark and the positive-integer refinement are proved here on paper. The accompanying Python checks use exact rational examples. AI assistance was used in developing, drafting and internally reviewing this independent preprint.
+
+\begin{thebibliography}{1}
+\bibitem{xie}
+Weian (Andrew) Xie.
+\href{https://proceedings.mlr.press/v336/xie26a.html}{Worst-case Error Bounds for Online Learning of Smooth Functions}.
+In \emph{Proceedings of the 39th Conference on Learning Theory}, PMLR 336, 6858--6884, 2026.
+\href{https://arxiv.org/abs/2502.16388}{arXiv:2502.16388}.
+\end{thebibliography}
+\end{document}

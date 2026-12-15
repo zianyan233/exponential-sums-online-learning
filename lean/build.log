@@ -1,0 +1,15 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Build completed successfully (2808 jobs).
+'ExpTraces.loss_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.opt_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.opt_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.lift_is_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.lift_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.lift_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.poly_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.polynomial_le_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.exp_sum_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.sums_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.minimax_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpTraces.minimax_of_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]

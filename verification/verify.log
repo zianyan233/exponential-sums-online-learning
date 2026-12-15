@@ -1,0 +1,6 @@
+Bernstein n=8, exact traces at scale 3/5, derivative bound 297/320
+exp(h)=2, 4 polynomial lifts, Jacobian integrals and causal loss scaling OK
+exp(h)=5/4, 4 polynomial lifts, Jacobian integrals and causal loss scaling OK
+exp(h)=10001/10000, 4 polynomial lifts, Jacobian integrals and causal loss scaling OK
+Positive integer dictionary, exact 4 by 4 cardinal matrix, zero constants
+PASS. All finite identities and inequalities checked with rational arithmetic.
