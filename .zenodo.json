@@ -1,0 +1,28 @@
+{
+  "title": "Exponential sums attain the full minimax loss in online learning of smooth functions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For every loss power p > 0 and derivative exponent 1 ≤ q ≤ ∞, restricting the target to a finite signed real exponential sum does not change the minimax cumulative loss in the exact-feedback game. The same is true using only positive integer rates. Both statements hold for any prescribed set of finite horizons, without a uniform bound on the number of terms.</p><p>Answers only the exponential-sum conjecture in Xie, COLT 2026, §5. Lean verifies the comparison and conditional equalities; the manuscript proves exact interpolation and the positive-integer extension.</p>",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.0",
+  "keywords": [
+    "online learning",
+    "exponential sums",
+    "minimax loss",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://proceedings.mlr.press/v336/xie26a.html",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

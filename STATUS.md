@@ -1,26 +1,33 @@
-STATUS: SOLVED
+# Scope and verification
 
-# Exponential sums in the smooth online prediction game
+The [source question](https://raw.githubusercontent.com/mlresearch/v336/main/assets/xie26a/xie26a.pdf#page=13) concerns the **exponential-sum class** in the ordinary, exact-feedback model. We use arbitrary finite real linear combinations of real exponentials, in keeping with the source's subalgebra discussion. This is not a result with nonnegative coefficients only, a uniform term cap, noisy feedback or trigonometric polynomials. No claim of priority is made.
 
-**Source.** Weian (Andrew) Xie, [*Worst-case Error Bounds for Online Learning of Smooth Functions*](https://proceedings.mlr.press/v336/xie26a.html), COLT 2026, PMLR 336, 6858–6884, [§5, PDF p. 13](https://raw.githubusercontent.com/mlresearch/v336/main/assets/xie26a/xie26a.pdf#page=13), first unnumbered conjecture under “Other function classes and higher dimensions.” See [TARGET.md](TARGET.md) for the statement, deduplication and searches through December 15, 2026. No prior solution was located. The search cannot exclude unindexed work.
+## Mathematical scope
 
-**Conclusion.** For every real $p>0$ and $1\le q\le\infty$, the optimal worst-case cumulative $p$-loss on finite signed real exponential sums in the unit derivative ball equals that on the whole ball, including infinite values. The term count is finite with no uniform cap. Even the positive integer dictionary suffices. The result holds with a free initial label and exact feedback, for all finite sequences and separately at each fixed horizon. The distinct trigonometric conjecture is outside this target.
+- [Theorem 1](paper/main.pdf#page=1) covers all real $p>0$ and $1\le q\le\infty$, including infinite minimax values. It applies to a single deterministic learner evaluated over all finite horizons, or to each fixed horizon.
+- The [source Theorem 3.8](https://raw.githubusercontent.com/mlresearch/v336/main/assets/xie26a/xie26a.pdf#page=11) establishes the polynomial benchmark. [Section 3](paper/main.pdf#page=3) proves the required form directly for every horizon set by Bernstein approximation and exact correction on the finite query set. [Section 4](paper/main.pdf#page=4) treats the fixed dictionary of positive integer rates.
+- At infinity we use the Lipschitz class, or equivalently the essential derivative bound for absolutely continuous functions. The strict distance inequality printed in the [source definitions](https://raw.githubusercontent.com/mlresearch/v336/main/assets/xie26a/xie26a.pdf#page=2) cannot hold for equal inputs. The lower-bound witnesses have derivative norm strictly below one, so the conclusion also holds for strict contraction on distinct inputs.
 
-**Suggested repository slug** — `exponential-sums-online-learning`
+## Formal scope
 
-## Verification record
+Lean 4.33.1 and Mathlib check the minimax comparison polynomial ≤ exponential ≤ full, and the conditional equality under a polynomial benchmark or scaled interpolation. The paper proves the interpolation step and the positive-integer extension. Exact rational tests supplement the proof.
 
-* [Paper](paper/main.pdf) and [proof notes](NOTES.md) give the complete argument. [Independent internal referee report](REVIEW.md) found no unresolved mathematical gaps.
-* [Exact Python checks](verification/verify.py) passed. [Saved output](verification/verify.log) uses only deterministic rational arithmetic.
-* [Lean core](lean/ExpTraces.lean) built with Lean 4.35.0 and Mathlib v4.35.0 at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Zero errors and zero placeholders. The [audit](lean/Audit.lean) reports only `propext`, `Classical.choice`, and `Quot.sound` on all 13 declarations in [build.log](lean/build.log).
-* The unconditional theorem `ExpTraces.sandwich` checks the lower comparison from polynomials to exponential sums and the upper comparison to the full class expressed via integrable primitives. It permits any set of horizons and infinite loss. `ExpTraces.minimax_eq` explicitly assumes the polynomial benchmark from Xie's Theorem 3.8, proved in §3 of this preprint for every horizon and endpoint. The alternative `minimax_of_interpolation` takes only scaled polynomial interpolation as input. The Bernstein argument and the positive-integer refinement are paper proofs.
+[ExpTraces.lean](lean/ExpTraces.lean) is byte-identical to the [original proof source](https://github.com/zianyan233/exponential-sums-online-learning/blob/0e92ca6df348313355b5056e1a74edc9d5b95346/lean/ExpTraces.lean). The compiler and dependencies are now pinned to Lean 4.33.1 and [Mathlib v4.33.1](lean/lake-manifest.json) at `0df444a360eaa60ab8c11dca51a86af692955474`. The [audit module](lean/Probe.lean) contains the original thirteen probes. Their [output](lean/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound`. See the [proof map](lean/README.md) for the exact hypotheses.
 
 ## Reproduction
 
-From the root, use the [README](README.md) cache command on a fresh checkout. The build wrapper acquires the shared WSL lock, runs Lake and the axiom audit, and refreshes `lean/build.log`.
+Run from the repository root with Bash, Python 3, Lean via Elan and a TeX installation including Latin Modern and microtype. Verify the file manifest before regenerating the PDF. The first cache download needs network access.
 
-```sh
-python3 -I verification/verify.py | diff -u verification/verify.log -
-./lean/check.sh
-(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
+```bash
+set -eo pipefail
+sha256sum -c SHA256SUMS
+python3 -IB verification/verify.py | diff -u verification/verify.log -
+(cd lean && lake exe cache get Mathlib.Analysis.Calculus.Deriv.Polynomial \
+  Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts \
+  Mathlib.Analysis.SpecialFunctions.ExpDeriv Mathlib.Analysis.SpecialFunctions.Pow.Continuity \
+  Mathlib.Topology.Instances.ENNReal.Lemmas Mathlib.Tactic.Linarith Mathlib.Tactic.Ring)
+bash lean/verify.sh
+(cd paper && pdflatex -no-shell-escape -halt-on-error main.tex && pdflatex -no-shell-escape -halt-on-error main.tex)
 ```
+
+AI tools assisted research, writing, formalization and internal checks. This independent preprint has not been externally peer reviewed.

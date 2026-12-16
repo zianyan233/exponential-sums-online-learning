@@ -1,5 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[expansion=false]{microtype}
 \usepackage[hidelinks,pdfauthor={Yuanhongde Wang},pdftitle={Exponential sums attain the full minimax loss in online learning of smooth functions}]{hyperref}
@@ -29,7 +30,7 @@ Restricting an absolutely continuous target on $[0,1]$ to a finite real exponent
 \end{abstract}
 
 \section{The game and the result}
-Let $\F_q$ consist of absolutely continuous $f\colon[0,1]\to\R$ with $\norm{f'}_q\le1$, using Lebesgue measure and the essential supremum at $q=\infty$. Thus $\F_\infty$ is the unit Lipschitz class. There is no bound on $f(0)$. Write $\PP_q$ for its polynomial members and put
+Let $\F_q$ consist of absolutely continuous $f\colon[0,1]\to\R$ with $\norm{f'}_q\le1$, using Lebesgue measure and the essential supremum at $q=\infty$. Thus $\F_\infty$ is the unit Lipschitz class. There is no bound on $f(0)$. Equivalently $f(x)=b+\int_0^x d(u)\,du$ with $\norm d_q\le1$ (choose a bounded representative when $q=\infty$). Write $\PP_q$ for its polynomial members and put
 \[
  \E_q=\F_q\cap\left\{x\mapsto\sum_{j=1}^{N} b_j e^{\lambda_j x}
        \ \middle|\ N\ge1,\ b_j,\lambda_j\in\R\right\}.
@@ -51,7 +52,7 @@ For $0<p<\infty$, $1\le q\le\infty$ and every such $H$,
 in the extended nonnegative reals.
 \end{theorem}
 
-Xie~\cite[Theorem 3.8]{xie} established the polynomial benchmark $\opt_p(\PP_q)=\opt_p(\F_q)$. The first of the two conjectures in \cite[\S5, \emph{Other function classes and higher dimensions}]{xie} asks for the exponential-sum equality. We use the real linear combinations natural in that paragraph's subalgebra setting. The trigonometric question is separate.
+Xie~\cite[Theorem 3.8]{xie} established the polynomial benchmark $\opt_p(\PP_q)=\opt_p(\F_q)$. The first of the two conjectures in \cite[\S5, \emph{Other function classes and higher dimensions}]{xie} asks for the exponential-sum equality. We use the real linear combinations natural in that paragraph's subalgebra setting. The trigonometric question is separate. We do not impose nonnegative coefficients or a uniform bound on the number of terms.
 
 \newpage
 \section{An exact simulation by a change of inputs}

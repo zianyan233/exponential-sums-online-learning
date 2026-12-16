@@ -1,8 +1,10 @@
 # Exponential sums attain the full minimax loss in online learning of smooth functions
 
-[Preprint (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source question](TARGET.md) · [Referee report](REVIEW.md) · [Verification status](STATUS.md)
+Yuanhongde Wang ([ORCID](https://orcid.org/0009-0002-0915-1481)) · Independent preprint · December 2026
 
-This preprint answers the exponential-sum conjecture in [Weian (Andrew) Xie, COLT 2026, §5, PDF p. 13](https://raw.githubusercontent.com/mlresearch/v336/main/assets/xie26a/xie26a.pdf#page=13).
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof map](lean/README.md) · [Verification](STATUS.md) · [MIT license](LICENSE)
+
+**Problem source:** [COLT 2026 · Xie, §5, exponential sums (PDF p. 13)](https://raw.githubusercontent.com/mlresearch/v336/main/assets/xie26a/xie26a.pdf#page=13), the first of two conjectures under “Other function classes and higher dimensions” in [Worst-case Error Bounds for Online Learning of Smooth Functions](https://proceedings.mlr.press/v336/xie26a.html). The second conjecture, on trigonometric polynomials, is separate and is not addressed here.
 
 Let $\mathcal F_q$ contain the absolutely continuous functions on $[0,1]$ with $\|f'\|_q\le 1$. For every real $p>0$ and $1\le q\le\infty$,
 
@@ -24,22 +26,8 @@ $$
 
 This preserves the derivative budget. Applying the inverse input map and rescaling labels gives a learner the exact feedback for $G$. The loss changes by the factor $e^{-hp}$, which tends to one. Section 3 supplies a direct proof of Xie's polynomial benchmark. Section 4 treats positive integer exponents and explains why matching labels at full scale can fail.
 
-## Verification
+Lean 4.33.1 and Mathlib check the minimax comparison polynomial ≤ exponential ≤ full, and the conditional equality under a polynomial benchmark or scaled interpolation. The paper proves the interpolation step and the positive-integer extension. Exact rational tests supplement the proof.
 
-[Lean 4.35.0 and Mathlib](lean/ExpTraces.lean) check the simulation with arbitrary history-dependent learners, the derivative and integral estimates, and the unconditional comparison between the polynomial, exponential and full games. The Lean equality theorem takes the polynomial benchmark as an explicit hypothesis. The paper proves that benchmark and the fixed positive-integer extension. See the [build and axiom audit](lean/build.log).
+COLT is the venue of the source problem, not of this preprint.
 
-[Python](verification/verify.py) checks exact finite examples with rational arithmetic. The tests cover changes of variables, repeated inputs, a discontinuous learner, Bernstein correction and interpolation using positive integer exponents. The expected output is in [verify.log](verification/verify.log).
-
-Run from the repository root. The committed Lake manifest pins the dependencies. The cache command can be skipped if the corresponding artifacts are already available.
-
-```sh
-python3 -I verification/verify.py | diff -u verification/verify.log -
-./lean/locked lake exe cache get Mathlib.Analysis.Calculus.Deriv.Polynomial \
-  Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts \
-  Mathlib.Analysis.SpecialFunctions.ExpDeriv Mathlib.Analysis.SpecialFunctions.Pow.Continuity \
-  Mathlib.Topology.Instances.ENNReal.Lemmas Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
-./lean/check.sh
-(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
-```
-
-Yuanhongde Wang (zianyan233), December 2026. AI assistance was used for research, drafting, formalization and independent internal review. The referee report is an internal check. This preprint has no external peer-review claim.
+AI tools assisted research, writing, formalization and internal checks. This independent preprint has not been externally peer reviewed.
