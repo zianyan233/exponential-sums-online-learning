@@ -8,6 +8,8 @@ authors:
     website: https://github.com/zianyan233
 version: 1.0.0
 date-released: "2026-12-16"
+doi: "10.5281/zenodo.25554560"
+url: "https://doi.org/10.5281/zenodo.25554560"
 type: software
 license: MIT
 preferred-citation:
