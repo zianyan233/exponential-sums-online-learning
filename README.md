@@ -1,5 +1,7 @@
 # Exponential sums attain the full minimax loss in online learning of smooth functions
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554560.svg)](https://doi.org/10.5281/zenodo.25554560)
+
 Yuanhongde Wang ([ORCID](https://orcid.org/0009-0002-0915-1481)) · Independent preprint · December 2026
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof map](lean/README.md) · [Verification](STATUS.md) · [MIT license](LICENSE)
